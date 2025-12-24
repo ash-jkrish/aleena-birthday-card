@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Aleena!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Satisfy&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            /* Delicate small-scale floral seamless pattern on off-white/ivory background */
+            background-color: #fffff0;
+            background-image: url('https://www.rawpixel.com/image/2723421/free-illustration-png-flower-floral-pattern');
+            background-repeat: repeat;
+            background-size: auto; /* Keeps the natural small scale of the pattern */
+            overflow: hidden;
+            font-family: 'Dancing Script', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container { text-align: center; position: relative; z-index: 10; }
+
+        /* Slideshow Frame */
+        .slideshow-frame {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 40px auto;
+            position: relative;
+            animation: frame-pulse 5s ease-in-out infinite alternate;
+            box-shadow: 0 0 40px rgba(255,255,255,0.8);
+        }
+
+        .slideshow {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            border-radius: 50%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 10px solid #fff;
+            box-shadow: 0 0 30px rgba(255,255,255,0.9);
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        /* Floral-style border (toned down to complement the background) */
+        .slideshow-frame::before {
+            content: "";
+            position: absolute;
+            inset: -18px;
+            border-radius: 50%;
+            background: 
+                radial-gradient(circle at 30% 30%, #ff9eca 0%, transparent 40%),
+                radial-gradient(circle at 70% 30%, #ffd700 0%, transparent 40%),
+                radial-gradient(circle at 30% 70%, #98fb98 0%, transparent 40%),
+                radial-gradient(circle at 70% 70%, #ffb6c1 0%, transparent 40%),
+                conic-gradient(from 0deg at 50% 50%, 
+                    #ff69b4 0deg, #ffd700 45deg, #98fb98 90deg, 
+                    #00ffff 135deg, #ff69b4 180deg, #ffd700 225deg, 
+                    #98fb98 270deg, #ffb6c1 315deg, #ff69b4 360deg);
+            background-size: 200% 200%;
+            animation: floral-rotate 20s linear infinite;
+            opacity: 0.6;
+            z-index: -2;
+        }
+
+        .slideshow-frame::after {
+            content: "";
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.6) 10%, transparent 60%);
+            box-shadow: 
+                0 0 30px rgba(255,215,0,0.9),
+                inset 0 0 20px rgba(255,255,255,0.7);
+            animation: glow-pulse 4s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes frame-pulse { from { transform: scale(1); } to { transform: scale(1.04); } }
+        @keyframes floral-rotate { 0% { transform: rotate(0deg); background-position: 0% 0%; } 100% { transform: rotate(360deg); background-position: 200% 200%; } }
+        @keyframes glow-pulse { from { box-shadow: 0 0 30px rgba(255,215,0,0.9); } to { box-shadow: 0 0 60px rgba(255,105,180,1); } }
+
+        /* Text */
+        .message { 
+            font-size: 5.5rem; font-family: 'Great Vibes', cursive;
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+            background-size: 300% 300%; -webkit-background-clip: text; background-clip: text;
+            color: transparent; text-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 40px rgba(255,0,255,0.5);
+            animation: gradient-move 8s linear infinite, glow-pulse 2s ease-in-out infinite alternate; 
+        }
+
+        .sub-message { 
+            font-family: 'Satisfy', cursive; font-size: 3rem; color: #ff69b4;
+            margin-top: -10px; text-shadow: 0 0 10px rgba(255,105,180,0.6); 
+        }
+
+        @keyframes gradient-move { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+
+        /* Initial CSS balloons */
+        #balloon-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 80px; height: 100px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0.6;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(200,200,200,0.4));
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.1);
+            animation: float linear infinite;
+        }
+
+        .balloon::before {
+            content: ""; position: absolute; bottom: -20px; left: 50%;
+            transform: translateX(-50%); width: 2px; height: 100px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); }
+            100% { transform: translateY(-100px) translateX(100px); }
+        }
+
+        /* Confetti */
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+        .instructions { margin-top: 20px; font-size: 1.2rem; color: #666; font-family: sans-serif; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Slideshow Frame for 2 photos -->
+        <div class="slideshow-frame" onclick="document.getElementById('photoInput').click()">
+            <div class="slideshow">
+                <div class="slide active" id="placeholder">
+                    <div style="width:100%;height:100%;background:rgba(255,255,255,0.3);border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#777;font-size:1.4rem;backdrop-filter:blur(5px);">
+                        <span style="font-size:4rem;margin-bottom:12px;">🎂</span>
+                        Click to add<br>Aleena's photos (up to 2)
+                    </div>
+                </div>
+
+                <img class="slide" id="photo1" style="display:none;">
+                <img class="slide" id="photo2" style="display:none;">
+            </div>
+        </div>
+
+        <h1 class="message">Happiest Birthday</h1>
+        <div class="sub-message">Aleena</div>
+
+        <p class="instructions">Click the frame to add up to 2 beautiful photos of Aleena! 🎈</p>
+    </div>
+
+    <input type="file" id="photoInput" accept="image/*" multiple style="display:none;">
+
+    <audio autoplay loop style="display:none;">
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/24/audio_1b3a4b7d3f.mp3?filename=happy-birthday-to-you-piano-version-13976.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="balloon-container"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script>
+        // Photo upload and slideshow (unchanged)
+        const photoInput = document.getElementById('photoInput');
+        const photo1 = document.getElementById('photo1');
+        const photo2 = document.getElementById('photo2');
+        const placeholder = document.getElementById('placeholder');
+        let currentSlide = 0;
+        let slides = [];
+        let intervalId = null;
+
+        photoInput.addEventListener('change', function(e) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                placeholder.style.display = 'none';
+
+                if (files.length >= 1) {
+                    const reader1 = new FileReader();
+                    reader1.onload = function(ev) {
+                        photo1.src = ev.target.result;
+                        photo1.style.display = 'block';
+                        slides.push(photo1);
+                        startSlideshow();
+                    };
+                    reader1.readAsDataURL(files[0]);
+                }
+
+                if (files.length >= 2) {
+                    const reader2 = new FileReader();
+                    reader2.onload = function(ev) {
+                        photo2.src = ev.target.result;
+                        photo2.style.display = 'block';
+                        slides.push(photo2);
+                        startSlideshow();
+                    };
+                    reader2.readAsDataURL(files[1]);
+                }
+            }
+        });
+
+        function startSlideshow() {
+            if (slides.length < 2) return;
+
+            slides.forEach(s => s.classList.remove('active'));
+            slides[currentSlide].classList.add('active');
+
+            if (intervalId) clearInterval(intervalId);
+
+            intervalId = setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 4000);
+        }
+
+        // Confetti and balloons (unchanged)
+        function launchConfetti() {
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#ff69b4'],
+                gravity: 0.7,
+                ticks: 200
+            });
+        }
+        setInterval(launchConfetti, 2000);
+
+        const balloonContainer = document.getElementById("balloon-container");
+        function random(num) { return Math.floor(Math.random() * num); }
+
+        function createBalloon() {
+            const balloon = document.createElement("div");
+            balloon.classList.add("balloon");
+
+            const r = random(255), g = random(255), b = random(255);
+            balloon.style.backgroundColor = `rgba(${r},${g},${b},0.4)`;
+
+            balloon.style.left = `${random(100)}%`;
+            balloon.style.width = `${random(40) + 60}px`;
+            balloon.style.height = `${random(40) + 80}px`;
+            balloon.style.animationDuration = `${random(20) + 20}s`;
+            balloon.style.animationDelay = `${random(10)}s`;
+
+            balloonContainer.appendChild(balloon);
+
+            setTimeout(() => balloon.remove(), 40000);
+        }
+        setInterval(createBalloon, 1500);
+    </script>
+</body>
+</html>
